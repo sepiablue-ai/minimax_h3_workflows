@@ -401,6 +401,51 @@ Pick a style, a theme, and the number of scenes, then press Run. Each scene is a
     - Right-hand traffic for the Europe theme was requested in the prompt but was not checked frame by frame.
     - Quality was checked by eye on a few frames per scene from five runs; no systematic evaluation.
 
+### 18. One-Button FPV Drone Aerial Video from One Image (MiniMax H3 I2V + Camera Motion LoRA, 5–30 s)
+
+Load one start image, pick a flight style and speed (both default to Auto), set the size and length, then press Run. MiniMax H3 turns the image into a fast, freely moving FPV-drone-style shot of 5–30 seconds, saved as a silent MP4. The prompt is a generic FPV 3D flight template with no scene-specific words, so no per-image prompt editing is needed. Longer videos are made in chunks joined with Motion Context, so the shot continues without cuts.
+
+開始画像1枚を選び、飛行スタイル・スピード（どちらも初期値は「おまかせ」）とサイズ・秒数を決めて実行するだけで、FPVドローンで撮ったような高速で縦横無尽な5〜30秒の無音動画を作るワークフローです。プロンプトはシーン固有の語句を含まない汎用FPV 3D飛行テンプレートなので、画像ごとの書き換えは不要です。長い動画は区間ごとに生成し、Motion Contextでカットなしにつなぎます。
+
+- **[`h3_fpv_drone_aerial.json`](h3_fpv_drone_aerial.json)**: ComfyUI Web UI workflow
+  - **Custom nodes**: [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) (checked with 1.5.2) and [ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context) (checked with 0.7.1). Everything else is ComfyUI core. Validated on ComfyUI 0.45.0 with frontend 1.58.5 and PyTorch CUDA 13.0. Every node title and choice is in Japanese and English.
+  - **Inputs**:
+
+    | Field | Choices |
+    |---|---|
+    | 開始画像 / Start Image | Any image (upload from the image widget) |
+    | 横幅・高さ / Width・Height | 320–1536 px, rounded to the nearest multiple of 32. Default 768 × 448. The image keeps its aspect ratio and is center-cropped to the output size. |
+    | 動画の長さ / Duration | 5–30 s (integer). Default 10 s |
+    | 飛行スタイル / Flight Style | `おまかせ（縦横無尽） / Auto (Freestyle 3D)` (default; the seed picks a maneuver for each chunk and moves to a different one in the next chunk), `急上昇＆バンク旋回 / Climb & Bank Turn`, `高速ダイブ＆低空滑空 / High-Speed Dive & Skim`, `高速S字スラローム / Rapid S-Curve Slalom`, `上昇スパイラル旋回 / Rising Spiral Orbit`, `高速プルバック＆大旋回 / Fast Pullback & Turn`, `アクロバット3D飛行 / Acrobatic 3D Freestyle` |
+    | 飛行スピード / Flight Speed | `おまかせ / Auto` (default), `シネマティック高速 / Cinematic Fast`, `FPV高速 / Aggressive FPV`, `レース機・超高速 / Racing Ultra-Fast` |
+    | シード / Seed | `randomize` by default |
+
+  - **Output**: 24 fps silent H.264 MP4, saved as `output/AerialDrone/DroneFlight_*.mp4`.
+  - **Pipeline**: `ImageScale` (lanczos, center crop) → MiniMax H3 FL2VA INT8 used as I2V + LightX2V Turbo 4-step LoRA (1.0) + Camera Motion LoRA (0.8), SigmaShift 6 / 3, Euler / simple 4 steps, `BasicGuider` (no CFG). The first chunk is 124 frames from the start image; each later chunk is 158 frames that reuse the last 22 frames of the previous chunk's latent through Motion Context, and the overlap is trimmed. Chunks run in a loop until the requested length is reached, then the frames are joined into one video.
+  - **Models**:
+
+    | Folder | File |
+    |---|---|
+    | `diffusion_models` | [`minimax_h3_fl2va_pruned_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) |
+    | `text_encoders` | [`qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) |
+    | `loras/minimax-h3` | [`minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax-h3/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors) |
+    | `loras/minimax-h3` | [`camera_motion_h3_lora_v1_3000_pruned.safetensors`](https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora/resolve/main/camera_motion_h3_lora_v1_3000_pruned.safetensors) ([Jojocodex/minimax-h3-Camera-Motion-lora](https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora), Apache-2.0, about 155 MB) |
+    | `vae` | [`minimax_h3_video_vae_fp16.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors) |
+
+    The five files use about 44 GB of disk. If you keep them in other folders, open the "② 飛行設定 / Flight Settings" subgraph and pick them from its loaders. Frames of finished chunks are kept in system RAM until the end.
+  - **Example runs** (one RTX 4070 12 GB, 48 GB system RAM, 768 × 448, Auto style / Auto speed, total time from queueing the job to the saved MP4; one run each):
+
+    | Start image | Length | Time |
+    |---|---|---:|
+    | City canyon between buildings | 30 s (6 chunks, 720 frames) | **636.0 s** |
+    | Road in a traffic jam | 10 s (2 chunks, 240 frames) | **188.7 s** |
+    | Under the water surface | 5 s (1 chunk, 120 frames) | **78.3 s** |
+    | Coast and fields | 5 s (1 chunk, 120 frames) | **78.3 s** |
+
+  - **Known limitations**:
+    - Peak VRAM and RAM were not recorded. Sizes other than 768 × 448 were not timed.
+    - Quality was checked by eye on these four start images only; no systematic evaluation.
+
 ---
 
 ## Author and related repositories
