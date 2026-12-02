@@ -1,0 +1,4237 @@
+{
+  "id": "1ef9f077-bb2c-4d0e-8b5c-a555e2f7409c",
+  "revision": 3,
+  "last_node_id": 63,
+  "last_link_id": 105,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        380,
+        440
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            62
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "① 開始画像 / Start Image",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "",
+        "upload": "image"
+      },
+      "color": "#233840",
+      "bgcolor": "#304d57"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveInt",
+      "pos": [
+        410,
+        0
+      ],
+      "size": [
+        310,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            59
+          ]
+        }
+      ],
+      "title": "横幅 (px) / Width (px)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        768,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 768,
+        "control_after_generate": "fixed"
+      },
+      "color": "#233840",
+      "bgcolor": "#304d57"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveInt",
+      "pos": [
+        410,
+        118
+      ],
+      "size": [
+        310,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            60
+          ]
+        }
+      ],
+      "title": "高さ (px) / Height (px)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        448,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 448,
+        "control_after_generate": "fixed"
+      },
+      "color": "#233840",
+      "bgcolor": "#304d57"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveInt",
+      "pos": [
+        410,
+        236
+      ],
+      "size": [
+        310,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            61
+          ]
+        }
+      ],
+      "title": "動画の長さ (5-30秒) / Duration (5-30s)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        10,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 10,
+        "control_after_generate": "fixed"
+      },
+      "color": "#233840",
+      "bgcolor": "#304d57"
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveInt",
+      "pos": [
+        410,
+        354
+      ],
+      "size": [
+        310,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "title": "シード / Seed (Random)",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        74391371,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "value": 74391371,
+        "control_after_generate": "randomize"
+      },
+      "color": "#233840",
+      "bgcolor": "#304d57"
+    },
+    {
+      "id": 37,
+      "type": "SaveVideo",
+      "pos": [
+        1310,
+        0
+      ],
+      "size": [
+        460,
+        440
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "title": "③ 完成した動画（無音MP4） / Output Video (Silent MP4)",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "AerialDrone/DroneFlight",
+        "mp4",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "AerialDrone/DroneFlight",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "color": "#243d32",
+      "bgcolor": "#365748"
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -225
+      ],
+      "size": [
+        720,
+        195
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使い方ガイド / Quick Start Guide",
+      "properties": {},
+      "widgets_values": [
+        "### 1ボタン FPVドローン空撮 / 1-Button FPV Drone Video\n\n**JP:** ① 左枠で開始画像・サイズ・秒数を設定 → ② 中央で飛行スタイルを選択（初期値「おまかせ」でOK） → **実行を1回**。完成動画は右枠に表示され `output/AerialDrone` に保存されます。\n\n**EN:** 1) Upload Start Image & set size/duration on the left -> 2) Pick Flight Style/Speed in center (Auto recommended) -> **Run once**. Output plays on the right and saves to `output/AerialDrone`."
+      ],
+      "widgets_values_named": {
+        "text": "### 1ボタン FPVドローン空撮 / 1-Button FPV Drone Video\n\n**JP:** ① 左枠で開始画像・サイズ・秒数を設定 → ② 中央で飛行スタイルを選択（初期値「おまかせ」でOK） → **実行を1回**。完成動画は右枠に表示され `output/AerialDrone` に保存されます。\n\n**EN:** 1) Upload Start Image & set size/duration on the left -> 2) Pick Flight Style/Speed in center (Auto recommended) -> **Run once**. Output plays on the right and saves to `output/AerialDrone`."
+      },
+      "color": "#233840",
+      "bgcolor": "#2b444f"
+    },
+    {
+      "id": 44,
+      "type": "523da248-f6f0-4784-8ee2-00f88a08a449",
+      "pos": [
+        800,
+        75
+      ],
+      "size": [
+        430,
+        290
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "横幅 / Width",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 59
+        },
+        {
+          "label": "高さ / Height",
+          "name": "values.a_1",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 60
+        },
+        {
+          "label": "秒数 / Duration",
+          "name": "values.a_2",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 61
+        },
+        {
+          "label": "開始画像 / Image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 62
+        },
+        {
+          "label": "シード / Seed",
+          "name": "values.a_3",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "title": "② 飛行設定・内部処理 / Flight Settings (Subsystem)",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+        "おまかせ / Auto"
+      ],
+      "widgets_values_named": {
+        "飛行スタイル / Style": "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+        "飛行スピード / Speed": "おまかせ / Auto"
+      },
+      "color": "#2a3748",
+      "bgcolor": "#384a60"
+    }
+  ],
+  "links": [
+    [
+      59,
+      2,
+      0,
+      44,
+      0,
+      "INT"
+    ],
+    [
+      60,
+      3,
+      0,
+      44,
+      1,
+      "INT"
+    ],
+    [
+      61,
+      4,
+      0,
+      44,
+      2,
+      "INT"
+    ],
+    [
+      62,
+      1,
+      0,
+      44,
+      3,
+      "IMAGE"
+    ],
+    [
+      63,
+      5,
+      0,
+      44,
+      4,
+      "INT"
+    ],
+    [
+      64,
+      44,
+      0,
+      37,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① ユーザー入力 / User Inputs",
+      "bounding": [
+        -25,
+        -275,
+        770,
+        745
+      ],
+      "color": "#356b82",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 飛行設定・内部処理 / Flight Settings & Subsystem",
+      "bounding": [
+        770,
+        -275,
+        490,
+        745
+      ],
+      "color": "#4a5c73",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 出力動画 / Output Video",
+      "bounding": [
+        1285,
+        -275,
+        510,
+        745
+      ],
+      "color": "#366952",
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "523da248-f6f0-4784-8ee2-00f88a08a449",
+        "version": 1,
+        "state": {
+          "lastGroupId": 5,
+          "lastNodeId": 63,
+          "lastLinkId": 105,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "FPVドローン3D区間生成 / FPV 3D Chunk Generator",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -213,
+            936,
+            128,
+            175
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            4044,
+            976,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "ebb10ec7-a0d1-4e0a-8072-db7e1f8520f0",
+            "name": "values.a",
+            "type": "FLOAT,INT,BOOLEAN",
+            "linkIds": [
+              1
+            ],
+            "localized_name": "a",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "a3142dbf-aade-4576-a206-b73eef9b8175",
+            "name": "values.a_1",
+            "type": "FLOAT,INT,BOOLEAN",
+            "linkIds": [
+              2
+            ],
+            "localized_name": "a_1",
+            "pos": [
+              51,
+              44
+            ]
+          },
+          {
+            "id": "6b03d841-2f8d-4765-8880-5b4ef6e11cfd",
+            "name": "values.a_2",
+            "type": "FLOAT,INT,BOOLEAN",
+            "linkIds": [
+              3
+            ],
+            "localized_name": "a_2",
+            "pos": [
+              51,
+              64
+            ]
+          },
+          {
+            "id": "59e2ecac-3f20-4e34-9201-e4c70cb06fe7",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              10
+            ],
+            "localized_name": "画像",
+            "pos": [
+              51,
+              84
+            ]
+          },
+          {
+            "id": "12ab0368-dfac-41d3-a89f-c4bbd9a9ab6f",
+            "name": "values.a_3",
+            "type": "FLOAT,INT,BOOLEAN",
+            "linkIds": [
+              4,
+              65,
+              68,
+              96
+            ],
+            "localized_name": "a_3",
+            "pos": [
+              51,
+              104
+            ]
+          },
+          {
+            "id": "2dd37ba2-f429-4f36-bb68-ea4b581f856b",
+            "name": "飛行スタイル / Style",
+            "type": "COMBO",
+            "linkIds": [
+              94
+            ],
+            "pos": [
+              51,
+              124
+            ],
+            "label": "飛行スタイル / Style",
+            "localized_name": "飛行スタイル / Style"
+          },
+          {
+            "id": "5ed6bc25-8109-4710-ac6e-2502ed91c1c2",
+            "name": "飛行スピード / Speed",
+            "label": "飛行スピード / Speed",
+            "localized_name": "飛行スピード / Speed",
+            "type": "COMBO",
+            "linkIds": [
+              95
+            ],
+            "pos": [
+              51,
+              144
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "bb7509d0-93a8-4eea-b060-7ed22f880271",
+            "name": "VIDEO",
+            "type": "VIDEO",
+            "linkIds": [
+              58
+            ],
+            "localized_name": "ビデオ",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 10,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              665
+            ],
+            "size": [
+              236,
+              128
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 1
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  11,
+                  16
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "横幅を32px単位に調整 / Round Width (x32)",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "min(1536, max(320, 32 * floor(a / 32 + 0.5)))"
+            ],
+            "widgets_values_named": {
+              "expression": "min(1536, max(320, 32 * floor(a / 32 + 0.5)))"
+            }
+          },
+          {
+            "id": 11,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              800
+            ],
+            "size": [
+              236,
+              128
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 2
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  12,
+                  17
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "高さを32px単位に調整 / Round Height (x32)",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "min(1536, max(320, 32 * floor(a / 32 + 0.5)))"
+            ],
+            "widgets_values_named": {
+              "expression": "min(1536, max(320, 32 * floor(a / 32 + 0.5)))"
+            }
+          },
+          {
+            "id": 12,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              935
+            ],
+            "size": [
+              236,
+              128
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 3
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  24
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "秒数→総フレーム数 / Sec to Total Frames",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "24 * min(30, max(5, a))"
+            ],
+            "widgets_values_named": {
+              "expression": "24 * min(30, max(5, a))"
+            }
+          },
+          {
+            "id": 13,
+            "type": "ImageScale",
+            "pos": [
+              275,
+              665
+            ],
+            "size": [
+              292,
+              155
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "画像",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10
+              },
+              {
+                "localized_name": "幅",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 11
+              },
+              {
+                "localized_name": "高さ",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 12
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "画像",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "title": "縦横比維持リサイズ / Aspect-Safe Crop Scale",
+            "properties": {
+              "Node name for S&R": "ImageScale"
+            },
+            "widgets_values": [
+              "lanczos",
+              768,
+              448,
+              "center"
+            ],
+            "widgets_values_named": {
+              "upscale_method": "lanczos",
+              "width": 768,
+              "height": 448,
+              "crop": "center"
+            }
+          },
+          {
+            "id": 14,
+            "type": "CLIPLoader",
+            "pos": [
+              605,
+              650
+            ],
+            "size": [
+              370,
+              116
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "title": "H3 テキストエンコーダー / H3 Text Encoder",
+            "properties": {
+              "Node name for S&R": "CLIPLoader",
+              "models": [
+                {
+                  "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+                  "directory": "text_encoders",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+                }
+              ]
+            },
+            "widgets_values": [
+              "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 15,
+            "type": "VAELoader",
+            "pos": [
+              605,
+              790
+            ],
+            "size": [
+              370,
+              116
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  14,
+                  30,
+                  42
+                ]
+              }
+            ],
+            "title": "H3 動画 VAE / H3 Video VAE",
+            "properties": {
+              "Node name for S&R": "VAELoader",
+              "models": [
+                {
+                  "name": "minimax_h3_video_vae_fp16.safetensors",
+                  "directory": "vae",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors"
+                }
+              ]
+            },
+            "widgets_values": [
+              "minimax_h3_video_vae_fp16.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+            }
+          },
+          {
+            "id": 16,
+            "type": "UNETLoader",
+            "pos": [
+              605,
+              930
+            ],
+            "size": [
+              370,
+              116
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  20
+                ]
+              }
+            ],
+            "title": "MiniMax H3 FL2VA (Diffusion Model)",
+            "properties": {
+              "Node name for S&R": "UNETLoader",
+              "models": [
+                {
+                  "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+                  "directory": "diffusion_models",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+                }
+              ]
+            },
+            "widgets_values": [
+              "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 17,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              605,
+              1070
+            ],
+            "size": [
+              370,
+              116
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  21
+                ]
+              }
+            ],
+            "title": "LightX2V Turbo 4ステップ / Turbo 4-Step LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly",
+              "models": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+                  "directory": "loras",
+                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+                }
+              ]
+            },
+            "widgets_values": [
+              "minimax-h3\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+              1
+            ],
+            "widgets_values_named": {
+              "lora_name": "minimax-h3\\minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+              "strength_model": 1
+            }
+          },
+          {
+            "id": 18,
+            "type": "MiniMaxH3SigmaShift",
+            "pos": [
+              1020,
+              1070
+            ],
+            "size": [
+              300,
+              103
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 105
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  22,
+                  33
+                ]
+              }
+            ],
+            "title": "シグマシフト / MiniMax H3 Sigma Shift",
+            "properties": {
+              "Node name for S&R": "MiniMaxH3SigmaShift"
+            },
+            "widgets_values": [
+              6,
+              3
+            ],
+            "widgets_values_named": {
+              "shift_video": 6,
+              "shift_audio": 3
+            }
+          },
+          {
+            "id": 19,
+            "type": "MiniMaxH3ImageToVideo",
+            "pos": [
+              1840,
+              655
+            ],
+            "size": [
+              330,
+              220
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 13
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 14
+              },
+              {
+                "localized_name": "最初のフレーム",
+                "name": "first_frame",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 15
+              },
+              {
+                "localized_name": "最後のフレーム",
+                "name": "last_frame",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "プロンプト",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 83
+              },
+              {
+                "localized_name": "幅",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 16
+              },
+              {
+                "localized_name": "高さ",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 17
+              },
+              {
+                "localized_name": "長さ",
+                "name": "length",
+                "type": "INT",
+                "widget": {
+                  "name": "length"
+                },
+                "link": 84
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ポジティブ",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  29
+                ]
+              },
+              {
+                "localized_name": "潜在",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  85,
+                  86
+                ]
+              }
+            ],
+            "title": "H3 I2V 条件付け / H3 Image-to-Video",
+            "properties": {
+              "Node name for S&R": "MiniMaxH3ImageToVideo"
+            },
+            "widgets_values": [
+              "",
+              768,
+              448,
+              124
+            ],
+            "widgets_values_named": {
+              "prompt": "",
+              "width": 768,
+              "height": 448,
+              "length": 124
+            }
+          },
+          {
+            "id": 21,
+            "type": "BasicScheduler",
+            "pos": [
+              1020,
+              1210
+            ],
+            "size": [
+              274,
+              115
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 22
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "シグマ",
+                "name": "SIGMAS",
+                "type": "SIGMAS",
+                "links": [
+                  39
+                ]
+              }
+            ],
+            "title": "4ステップ日程 / 4-Step Scheduler",
+            "properties": {
+              "Node name for S&R": "BasicScheduler"
+            },
+            "widgets_values": [
+              "simple",
+              4,
+              1
+            ],
+            "widgets_values_named": {
+              "scheduler": "simple",
+              "steps": 4,
+              "denoise": 1
+            }
+          },
+          {
+            "id": 22,
+            "type": "KSamplerSelect",
+            "pos": [
+              1020,
+              1345
+            ],
+            "size": [
+              274,
+              60
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "サンプラー",
+                "name": "SAMPLER",
+                "type": "SAMPLER",
+                "links": [
+                  38
+                ]
+              }
+            ],
+            "title": "サンプラー / Euler Sampler",
+            "properties": {
+              "Node name for S&R": "KSamplerSelect"
+            },
+            "widgets_values": [
+              "euler"
+            ],
+            "widgets_values_named": {
+              "sampler_name": "euler"
+            }
+          },
+          {
+            "id": 23,
+            "type": "_WhileLoopOpen",
+            "pos": [
+              1540,
+              665
+            ],
+            "size": [
+              254,
+              164
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "initial_value0",
+                "name": "initial_value0",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              },
+              {
+                "localized_name": "initial_value1",
+                "name": "initial_value1",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              },
+              {
+                "localized_name": "initial_value2",
+                "name": "initial_value2",
+                "shape": 7,
+                "type": "*",
+                "link": 23
+              },
+              {
+                "localized_name": "initial_value3",
+                "name": "initial_value3",
+                "shape": 7,
+                "type": "*",
+                "link": 24
+              },
+              {
+                "localized_name": "initial_value4",
+                "name": "initial_value4",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOW_CONTROL",
+                "name": "FLOW_CONTROL",
+                "type": "FLOW_CONTROL",
+                "links": [
+                  50
+                ]
+              },
+              {
+                "localized_name": "value0",
+                "name": "value0",
+                "type": "*",
+                "links": [
+                  32
+                ]
+              },
+              {
+                "localized_name": "value1",
+                "name": "value1",
+                "type": "*",
+                "links": [
+                  49
+                ]
+              },
+              {
+                "localized_name": "value2",
+                "name": "value2",
+                "type": "*",
+                "links": [
+                  5,
+                  9,
+                  69,
+                  70,
+                  103,
+                  104
+                ]
+              },
+              {
+                "localized_name": "value3",
+                "name": "value3",
+                "type": "*",
+                "links": [
+                  6,
+                  46
+                ]
+              },
+              {
+                "localized_name": "value4",
+                "name": "value4",
+                "type": "*",
+                "links": null
+              }
+            ],
+            "title": "区間ループ開始 / Chunk Loop Open",
+            "properties": {
+              "Node name for S&R": "_WhileLoopOpen"
+            },
+            "widgets_values": [
+              true
+            ],
+            "widgets_values_named": {
+              "condition": true
+            }
+          },
+          {
+            "id": 43,
+            "type": "PrimitiveInt",
+            "pos": [
+              1540,
+              1047
+            ],
+            "size": [
+              244,
+              82
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  23
+                ]
+              }
+            ],
+            "title": "初期区間番号 / Initial Chunk Index",
+            "properties": {
+              "Node name for S&R": "PrimitiveInt"
+            },
+            "widgets_values": [
+              0,
+              "fixed"
+            ],
+            "widgets_values_named": {
+              "value": 0,
+              "control_after_generate": "fixed"
+            }
+          },
+          {
+            "id": 26,
+            "type": "MiniMaxH3MotionContext",
+            "pos": [
+              1840,
+              900
+            ],
+            "size": [
+              327,
+              202
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 29
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 30
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "link": 85
+              },
+              {
+                "localized_name": "context_frames",
+                "name": "context_frames",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "context_latent",
+                "name": "context_latent",
+                "shape": 7,
+                "type": "LATENT",
+                "link": 32
+              },
+              {
+                "localized_name": "audio_vae",
+                "name": "audio_vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": null
+              },
+              {
+                "localized_name": "context_audio",
+                "name": "context_audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "links": [
+                  34
+                ]
+              },
+              {
+                "localized_name": "trim_frames",
+                "name": "trim_frames",
+                "type": "INT",
+                "links": [
+                  44
+                ]
+              }
+            ],
+            "title": "Motion Context (末尾22f引継 / 22f Context)",
+            "properties": {
+              "Node name for S&R": "MiniMaxH3MotionContext"
+            },
+            "widgets_values": [
+              "22",
+              18
+            ],
+            "widgets_values_named": {
+              "context_length": "22",
+              "audio_context_length": 18
+            }
+          },
+          {
+            "id": 27,
+            "type": "BasicGuider",
+            "pos": [
+              2225,
+              665
+            ],
+            "size": [
+              238,
+              69
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 33
+              },
+              {
+                "localized_name": "コンディショニング",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 34
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ガイダー",
+                "name": "GUIDER",
+                "type": "GUIDER",
+                "links": [
+                  37
+                ]
+              }
+            ],
+            "title": "ガイダー / Basic Guider",
+            "properties": {
+              "Node name for S&R": "BasicGuider"
+            }
+          },
+          {
+            "id": 28,
+            "type": "ComfyMathExpression",
+            "pos": [
+              1840,
+              1160
+            ],
+            "size": [
+              236,
+              148
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 4
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 5
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  35
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "区間シード計算 / Chunk Seed",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "a % 1000000000 + b"
+            ],
+            "widgets_values_named": {
+              "expression": "a % 1000000000 + b"
+            }
+          },
+          {
+            "id": 29,
+            "type": "RandomNoise",
+            "pos": [
+              2225,
+              815
+            ],
+            "size": [
+              232,
+              82
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "ノイズシード",
+                "name": "noise_seed",
+                "type": "INT",
+                "widget": {
+                  "name": "noise_seed"
+                },
+                "link": 35
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ノイズ",
+                "name": "NOISE",
+                "type": "NOISE",
+                "links": [
+                  36
+                ]
+              }
+            ],
+            "title": "区間ノイズ / Chunk Noise",
+            "properties": {
+              "Node name for S&R": "RandomNoise"
+            },
+            "widgets_values": [
+              0,
+              "fixed"
+            ],
+            "widgets_values_named": {
+              "noise_seed": 0,
+              "control_after_generate": "fixed"
+            }
+          },
+          {
+            "id": 30,
+            "type": "SamplerCustomAdvanced",
+            "pos": [
+              2480,
+              665
+            ],
+            "size": [
+              246,
+              130
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "ノイズ",
+                "name": "noise",
+                "type": "NOISE",
+                "link": 36
+              },
+              {
+                "localized_name": "ガイダー",
+                "name": "guider",
+                "type": "GUIDER",
+                "link": 37
+              },
+              {
+                "localized_name": "サンプラー",
+                "name": "sampler",
+                "type": "SAMPLER",
+                "link": 38
+              },
+              {
+                "localized_name": "シグマ",
+                "name": "sigmas",
+                "type": "SIGMAS",
+                "link": 39
+              },
+              {
+                "localized_name": "潜在イメージ",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 86
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "出力",
+                "name": "output",
+                "type": "LATENT",
+                "links": [
+                  41,
+                  52
+                ]
+              },
+              {
+                "localized_name": "ノイズ除去出力",
+                "name": "denoised_output",
+                "type": "LATENT",
+                "links": null
+              }
+            ],
+            "title": "1区間サンプリング / Sample Chunk",
+            "properties": {
+              "Node name for S&R": "SamplerCustomAdvanced"
+            }
+          },
+          {
+            "id": 31,
+            "type": "VAEDecode",
+            "pos": [
+              2480,
+              835
+            ],
+            "size": [
+              242,
+              74
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "サンプル",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 41
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 42
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "画像",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  43
+                ]
+              }
+            ],
+            "title": "VAEデコード / VAE Decode",
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            }
+          },
+          {
+            "id": 32,
+            "type": "MiniMaxH3MotionContextTrim",
+            "pos": [
+              2480,
+              955
+            ],
+            "size": [
+              296,
+              126
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 43
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              },
+              {
+                "localized_name": "trim_frames",
+                "name": "trim_frames",
+                "type": "INT",
+                "widget": {
+                  "name": "trim_frames"
+                },
+                "link": 44
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  45
+                ]
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "links": null
+              }
+            ],
+            "title": "重複フレーム除去 / Trim Overlap Frames",
+            "properties": {
+              "Node name for S&R": "MiniMaxH3MotionContextTrim"
+            },
+            "widgets_values": [
+              0,
+              24,
+              true
+            ],
+            "widgets_values_named": {
+              "trim_frames": 0,
+              "fps": 24,
+              "match_tail": true
+            }
+          },
+          {
+            "id": 33,
+            "type": "ImageFromBatch",
+            "pos": [
+              2820,
+              665
+            ],
+            "size": [
+              246,
+              104
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "画像",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 45
+              },
+              {
+                "localized_name": "長さ",
+                "name": "length",
+                "type": "INT",
+                "widget": {
+                  "name": "length"
+                },
+                "link": 46
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "画像",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  47,
+                  48
+                ]
+              }
+            ],
+            "title": "残り尺カット / Trim to Target Length",
+            "properties": {
+              "Node name for S&R": "ImageFromBatch"
+            },
+            "widgets_values": [
+              0,
+              120
+            ],
+            "widgets_values_named": {
+              "batch_index": 0,
+              "length": 120
+            }
+          },
+          {
+            "id": 34,
+            "type": "GetImageSize",
+            "pos": [
+              2820,
+              820
+            ],
+            "size": [
+              235,
+              93
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "画像",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 47
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "採用フレーム数 / Count Frames",
+            "properties": {
+              "Node name for S&R": "GetImageSize"
+            }
+          },
+          {
+            "id": 35,
+            "type": "ComfyMathExpression",
+            "pos": [
+              3095,
+              665
+            ],
+            "size": [
+              236,
+              148
+            ],
+            "flags": {},
+            "order": 27,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  8,
+                  55
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "残りフレーム計算 / Remaining Frames",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "a - b"
+            ],
+            "widgets_values_named": {
+              "expression": "a - b"
+            }
+          },
+          {
+            "id": 36,
+            "type": "ComfyMathExpression",
+            "pos": [
+              3095,
+              815
+            ],
+            "size": [
+              236,
+              128
+            ],
+            "flags": {},
+            "order": 28,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 8
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": [
+                  51
+                ]
+              }
+            ],
+            "title": "ループ継続判定 / Continue Loop?",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "a > 0"
+            ],
+            "widgets_values_named": {
+              "expression": "a > 0"
+            }
+          },
+          {
+            "id": 38,
+            "type": "_AccumulateNode",
+            "pos": [
+              2820,
+              961
+            ],
+            "size": [
+              264,
+              82
+            ],
+            "flags": {},
+            "order": 29,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "to_add",
+                "name": "to_add",
+                "type": "*",
+                "link": 48
+              },
+              {
+                "localized_name": "accumulation",
+                "name": "accumulation",
+                "shape": 7,
+                "type": "ACCUMULATION",
+                "link": 49
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ACCUMULATION",
+                "name": "ACCUMULATION",
+                "type": "ACCUMULATION",
+                "links": [
+                  53
+                ]
+              }
+            ],
+            "title": "区間フレーム蓄積 / Accumulate Frames",
+            "properties": {
+              "Node name for S&R": "_AccumulateNode"
+            }
+          },
+          {
+            "id": 39,
+            "type": "_WhileLoopClose",
+            "pos": [
+              3380,
+              665
+            ],
+            "size": [
+              270,
+              166
+            ],
+            "flags": {},
+            "order": 30,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "flow_control",
+                "name": "flow_control",
+                "type": "FLOW_CONTROL",
+                "link": 50
+              },
+              {
+                "localized_name": "condition",
+                "name": "condition",
+                "type": "BOOLEAN",
+                "link": 51
+              },
+              {
+                "localized_name": "initial_value0",
+                "name": "initial_value0",
+                "shape": 7,
+                "type": "*",
+                "link": 52
+              },
+              {
+                "localized_name": "initial_value1",
+                "name": "initial_value1",
+                "shape": 7,
+                "type": "*",
+                "link": 53
+              },
+              {
+                "localized_name": "initial_value2",
+                "name": "initial_value2",
+                "shape": 7,
+                "type": "*",
+                "link": 54
+              },
+              {
+                "localized_name": "initial_value3",
+                "name": "initial_value3",
+                "shape": 7,
+                "type": "*",
+                "link": 55
+              },
+              {
+                "localized_name": "initial_value4",
+                "name": "initial_value4",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "value0",
+                "name": "value0",
+                "type": "*",
+                "links": null
+              },
+              {
+                "localized_name": "value1",
+                "name": "value1",
+                "type": "*",
+                "links": [
+                  56
+                ]
+              },
+              {
+                "localized_name": "value2",
+                "name": "value2",
+                "type": "*",
+                "links": null
+              },
+              {
+                "localized_name": "value3",
+                "name": "value3",
+                "type": "*",
+                "links": null
+              },
+              {
+                "localized_name": "value4",
+                "name": "value4",
+                "type": "*",
+                "links": null
+              }
+            ],
+            "title": "区間ループ終了 / Chunk Loop Close",
+            "properties": {
+              "Node name for S&R": "_WhileLoopClose"
+            }
+          },
+          {
+            "id": 40,
+            "type": "ComfyMathExpression",
+            "pos": [
+              2820,
+              1090
+            ],
+            "size": [
+              236,
+              128
+            ],
+            "flags": {},
+            "order": 31,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 9
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  54
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "区間番号インクリメント / Next Chunk Index",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "a + 1"
+            ],
+            "widgets_values_named": {
+              "expression": "a + 1"
+            }
+          },
+          {
+            "id": 41,
+            "type": "_AccumulationToImageBatch",
+            "pos": [
+              3695,
+              665
+            ],
+            "size": [
+              262,
+              114
+            ],
+            "flags": {},
+            "order": 32,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "accumulation",
+                "name": "accumulation",
+                "type": "ACCUMULATION",
+                "link": 56
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "result",
+                "name": "result",
+                "type": "*",
+                "links": [
+                  57
+                ]
+              }
+            ],
+            "title": "全フレーム連結 / Concat Image Batch",
+            "properties": {
+              "Node name for S&R": "_AccumulationToImageBatch"
+            },
+            "widgets_values": [
+              0,
+              "disabled"
+            ],
+            "widgets_values_named": {
+              "overlap_frames": 0,
+              "overlap_mode": "disabled"
+            }
+          },
+          {
+            "id": 42,
+            "type": "CreateVideo",
+            "pos": [
+              3695,
+              835
+            ],
+            "size": [
+              260,
+              174
+            ],
+            "flags": {},
+            "order": 33,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "画像",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 57
+              },
+              {
+                "localized_name": "オーディオ",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "ビデオ",
+                "name": "VIDEO",
+                "type": "VIDEO",
+                "links": [
+                  58
+                ]
+              }
+            ],
+            "title": "24fps無音動画化 / Create Silent 24fps Video",
+            "properties": {
+              "Node name for S&R": "CreateVideo"
+            },
+            "widgets_values": [
+              24,
+              "auto",
+              "sRGB",
+              "420",
+              "none"
+            ],
+            "widgets_values_named": {
+              "fps": 24,
+              "bit_depth": "auto",
+              "color_space": "sRGB",
+              "chroma_subsampling": "420",
+              "codec": "none"
+            }
+          },
+          {
+            "id": 45,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              1185,
+              1490
+            ],
+            "size": [
+              375,
+              245
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  74,
+                  76,
+                  78,
+                  91
+                ]
+              }
+            ],
+            "title": "FPV汎用テンプレート / Generic FPV Templates",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "{\n  \"align0\": \"For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\",\n  \"align1\": \"Continue seamlessly from the high-speed airborne FPV camera flight in the opening context frames with zero cuts or jumps, flowing smoothly into the next 3D maneuver while preserving the exact visual style and world of <Picture 1>.\",\n  \"route0\": \"From the opening moment, the flying FPV camera blasts forward and climbs rapidly upward with large amplitude at {a} speed, immediately rising clear of nearby foreground elements. Mid-flight, the camera rolls clockwise into a steep banking turn and sweeps diagonally across open 3D space in a wide, exhilarating arc, revealing dramatic depth below and ahead.\",\n  \"route1\": \"The flying FPV camera pitches forward and dives sharply downward and ahead with large amplitude at {a} speed, swooping close past foreground surfaces and contours at low altitude with intense speed parallax, then rolls counterclockwise and pulls up sharply into a sweeping climb toward the open expanse ahead.\",\n  \"route2\": \"The flying FPV camera accelerates hard forward at {a} speed and carves rapid, aggressive S-turns, rolling counterclockwise into a hard left bank and then snapping clockwise into a steep right bank with large amplitude, weaving fluidly through 3D space as foreground layers whip past on both sides.\",\n  \"route3\": \"The flying FPV camera banks sharply inward and sweeps through a fast, wide climbing spiral arc with large amplitude at {a} speed, ascending rapidly while curving around the space to unveil sweeping 3D depth and wide perspectives from ever-changing angles.\",\n  \"route4\": \"The flying FPV camera rockets diagonally backward and upward with large amplitude at {a} speed, rapidly pulling away from the opening spot, then banks hard into a wide sweeping turn that pivots across the expansive surroundings with dramatic elevation change.\",\n  \"route5\": \"The flying FPV camera launches forward and surges upward with large amplitude at {a} speed, rolls steeply into a dramatic banked crest, and swoops down through a fast carving curve into a new direction, gliding freely across all three dimensions with agile freestyle FPV momentum.\",\n  \"speed0\": \"brisk, sweeping high\",\n  \"speed1\": \"fast, aggressive FPV\",\n  \"speed2\": \"blistering racing-FPV\",\n  \"style0\": \"Wide-angle FPV action lens with dynamic horizon banking, rapid perspective shifts, and strong foreground-to-background speed parallax.\",\n  \"style1\": \"Ultra-wide agile airborne lens tilting freely with each turn, emphasizing steep 3D depth, rushing near layers, and expansive sightlines.\",\n  \"style2\": \"Dynamic freestyle FPV framing that leans naturally into every bank, dive, and climb while keeping motion crisp and fluid.\",\n  \"style3\": \"Sweeping high-speed 3D flight perspective with bold roll angles, vivid spatial depth, and exhilarating forward momentum.\"\n}"
+            ],
+            "widgets_values_named": {
+              "value": "{\n  \"align0\": \"For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\",\n  \"align1\": \"Continue seamlessly from the high-speed airborne FPV camera flight in the opening context frames with zero cuts or jumps, flowing smoothly into the next 3D maneuver while preserving the exact visual style and world of <Picture 1>.\",\n  \"route0\": \"From the opening moment, the flying FPV camera blasts forward and climbs rapidly upward with large amplitude at {a} speed, immediately rising clear of nearby foreground elements. Mid-flight, the camera rolls clockwise into a steep banking turn and sweeps diagonally across open 3D space in a wide, exhilarating arc, revealing dramatic depth below and ahead.\",\n  \"route1\": \"The flying FPV camera pitches forward and dives sharply downward and ahead with large amplitude at {a} speed, swooping close past foreground surfaces and contours at low altitude with intense speed parallax, then rolls counterclockwise and pulls up sharply into a sweeping climb toward the open expanse ahead.\",\n  \"route2\": \"The flying FPV camera accelerates hard forward at {a} speed and carves rapid, aggressive S-turns, rolling counterclockwise into a hard left bank and then snapping clockwise into a steep right bank with large amplitude, weaving fluidly through 3D space as foreground layers whip past on both sides.\",\n  \"route3\": \"The flying FPV camera banks sharply inward and sweeps through a fast, wide climbing spiral arc with large amplitude at {a} speed, ascending rapidly while curving around the space to unveil sweeping 3D depth and wide perspectives from ever-changing angles.\",\n  \"route4\": \"The flying FPV camera rockets diagonally backward and upward with large amplitude at {a} speed, rapidly pulling away from the opening spot, then banks hard into a wide sweeping turn that pivots across the expansive surroundings with dramatic elevation change.\",\n  \"route5\": \"The flying FPV camera launches forward and surges upward with large amplitude at {a} speed, rolls steeply into a dramatic banked crest, and swoops down through a fast carving curve into a new direction, gliding freely across all three dimensions with agile freestyle FPV momentum.\",\n  \"speed0\": \"brisk, sweeping high\",\n  \"speed1\": \"fast, aggressive FPV\",\n  \"speed2\": \"blistering racing-FPV\",\n  \"style0\": \"Wide-angle FPV action lens with dynamic horizon banking, rapid perspective shifts, and strong foreground-to-background speed parallax.\",\n  \"style1\": \"Ultra-wide agile airborne lens tilting freely with each turn, emphasizing steep 3D depth, rushing near layers, and expansive sightlines.\",\n  \"style2\": \"Dynamic freestyle FPV framing that leans naturally into every bank, dive, and climb while keeping motion crisp and fluid.\",\n  \"style3\": \"Sweeping high-speed 3D flight perspective with bold roll angles, vivid spatial depth, and exhilarating forward momentum.\"\n}"
+            }
+          },
+          {
+            "id": 46,
+            "type": "ComfyMathExpression",
+            "pos": [
+              1590,
+              1490
+            ],
+            "size": [
+              265,
+              188
+            ],
+            "flags": {},
+            "order": 34,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 65
+              },
+              {
+                "localized_name": "e",
+                "name": "values.e",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "name": "values.b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 97
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 103
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  71
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "区間ごとのFPV機動 / Chunk Maneuver Selector",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "((a % 65521) + c) % 6 if b == 0 else min(6, max(1, b)) - 1"
+            ],
+            "widgets_values_named": {
+              "expression": "((a % 65521) + c) % 6 if b == 0 else min(6, max(1, b)) - 1"
+            }
+          },
+          {
+            "id": 47,
+            "type": "ComfyMathExpression",
+            "pos": [
+              1590,
+              1665
+            ],
+            "size": [
+              265,
+              128
+            ],
+            "flags": {},
+            "order": 35,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 68
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 88
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 104
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  72
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "区間ごとのカメラ演出 / Chunk Lens Style",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "((a % 65521) // 18 + c) % 4 if b == 0 else (c % 4)"
+            ],
+            "widgets_values_named": {
+              "expression": "((a % 65521) // 18 + c) % 4 if b == 0 else (c % 4)"
+            }
+          },
+          {
+            "id": 48,
+            "type": "ComfyMathExpression",
+            "pos": [
+              1590,
+              1840
+            ],
+            "size": [
+              265,
+              128
+            ],
+            "flags": {},
+            "order": 36,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 69
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  84
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "区間フレーム数 (124/158) / Chunk Length",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "124 if a == 0 else 158"
+            ],
+            "widgets_values_named": {
+              "expression": "124 if a == 0 else 158"
+            }
+          },
+          {
+            "id": 49,
+            "type": "ComfyMathExpression",
+            "pos": [
+              1590,
+              2015
+            ],
+            "size": [
+              265,
+              128
+            ],
+            "flags": {},
+            "order": 37,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 70
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "浮動小数点",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "整数",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  73
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "title": "先頭/継続切替 / Opening vs Continuation",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "0 if a == 0 else 1"
+            ],
+            "widgets_values_named": {
+              "expression": "0 if a == 0 else 1"
+            }
+          },
+          {
+            "id": 50,
+            "type": "StringFormat",
+            "pos": [
+              1890,
+              1490
+            ],
+            "size": [
+              295,
+              155
+            ],
+            "flags": {},
+            "order": 38,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "shape": 7,
+                "type": "*",
+                "link": 71
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  75
+                ]
+              }
+            ],
+            "title": "方向の定型文の項目",
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "widgets_values": [
+              "route{a}"
+            ],
+            "widgets_values_named": {
+              "f_string": "route{a}"
+            }
+          },
+          {
+            "id": 51,
+            "type": "StringFormat",
+            "pos": [
+              1890,
+              1700
+            ],
+            "size": [
+              295,
+              155
+            ],
+            "flags": {},
+            "order": 39,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "shape": 7,
+                "type": "*",
+                "link": 72
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  77
+                ]
+              }
+            ],
+            "title": "撮影設定の項目",
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "widgets_values": [
+              "style{a}"
+            ],
+            "widgets_values_named": {
+              "f_string": "style{a}"
+            }
+          },
+          {
+            "id": 52,
+            "type": "StringFormat",
+            "pos": [
+              1890,
+              1905
+            ],
+            "size": [
+              295,
+              155
+            ],
+            "flags": {},
+            "order": 40,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "shape": 7,
+                "type": "*",
+                "link": 73
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  79
+                ]
+              }
+            ],
+            "title": "始点の指定",
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "widgets_values": [
+              "align{a}"
+            ],
+            "widgets_values_named": {
+              "f_string": "align{a}"
+            }
+          },
+          {
+            "id": 53,
+            "type": "JsonExtractString",
+            "pos": [
+              2230,
+              1490
+            ],
+            "size": [
+              295,
+              115
+            ],
+            "flags": {},
+            "order": 41,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "json_string",
+                "name": "json_string",
+                "type": "STRING",
+                "widget": {
+                  "name": "json_string"
+                },
+                "link": 74
+              },
+              {
+                "localized_name": "key",
+                "name": "key",
+                "type": "STRING",
+                "widget": {
+                  "name": "key"
+                },
+                "link": 75
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  100
+                ]
+              }
+            ],
+            "title": "方向の定型文",
+            "properties": {
+              "Node name for S&R": "JsonExtractString"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "json_string": "",
+              "key": ""
+            }
+          },
+          {
+            "id": 54,
+            "type": "JsonExtractString",
+            "pos": [
+              2230,
+              1680
+            ],
+            "size": [
+              295,
+              115
+            ],
+            "flags": {},
+            "order": 42,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "json_string",
+                "name": "json_string",
+                "type": "STRING",
+                "widget": {
+                  "name": "json_string"
+                },
+                "link": 76
+              },
+              {
+                "localized_name": "key",
+                "name": "key",
+                "type": "STRING",
+                "widget": {
+                  "name": "key"
+                },
+                "link": 77
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  81
+                ]
+              }
+            ],
+            "title": "全区間共通の撮影設定",
+            "properties": {
+              "Node name for S&R": "JsonExtractString"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "json_string": "",
+              "key": ""
+            }
+          },
+          {
+            "id": 55,
+            "type": "JsonExtractString",
+            "pos": [
+              2230,
+              1870
+            ],
+            "size": [
+              295,
+              115
+            ],
+            "flags": {},
+            "order": 43,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "json_string",
+                "name": "json_string",
+                "type": "STRING",
+                "widget": {
+                  "name": "json_string"
+                },
+                "link": 78
+              },
+              {
+                "localized_name": "key",
+                "name": "key",
+                "type": "STRING",
+                "widget": {
+                  "name": "key"
+                },
+                "link": 79
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  82
+                ]
+              }
+            ],
+            "title": "開始する位置の指示",
+            "properties": {
+              "Node name for S&R": "JsonExtractString"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "json_string": "",
+              "key": ""
+            }
+          },
+          {
+            "id": 56,
+            "type": "StringFormat",
+            "pos": [
+              2560,
+              1490
+            ],
+            "size": [
+              295,
+              188
+            ],
+            "flags": {},
+            "order": 44,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "*",
+                "link": 81
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "*",
+                "link": 82
+              },
+              {
+                "localized_name": "d",
+                "name": "values.d",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              },
+              {
+                "localized_name": "e",
+                "name": "values.e",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              },
+              {
+                "name": "values.a",
+                "type": "*",
+                "link": 102
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  83
+                ]
+              }
+            ],
+            "title": "H3プロンプト組立 / Final H3 Prompt",
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "widgets_values": [
+              "{c}\n\nintegrated_multimodal_description: [Shot 1] camera motion, unobstructed first-person airborne FPV camera POV in one continuous, unbroken single-take flight with zero cuts, zero fades, and zero scene jumps. Preserve the exact visual style, lighting, textures, and continuous physical space of <Picture 1> across every single frame with smooth, unbroken optical continuity. {a} {b} The camera flies completely independently through 3D space and never paces or tracks any foreground subject; every object, surface, and moving element in the original frame stays far slower than the camera and rushes rapidly past and far behind the lens with intense 3D parallax and crisp wide-angle perspective.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+            ],
+            "widgets_values_named": {
+              "f_string": "{c}\n\nintegrated_multimodal_description: [Shot 1] camera motion, unobstructed first-person airborne FPV camera POV in one continuous, unbroken single-take flight with zero cuts, zero fades, and zero scene jumps. Preserve the exact visual style, lighting, textures, and continuous physical space of <Picture 1> across every single frame with smooth, unbroken optical continuity. {a} {b} The camera flies completely independently through 3D space and never paces or tracks any foreground subject; every object, surface, and moving element in the original frame stays far slower than the camera and rushes rapidly past and far behind the lens with intense 3D parallax and crisp wide-angle perspective.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+            }
+          },
+          {
+            "id": 57,
+            "type": "CustomCombo",
+            "pos": [
+              1185,
+              1765
+            ],
+            "size": [
+              375,
+              275
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "選択",
+                "name": "choice",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 94
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": null
+              },
+              {
+                "localized_name": "インデックス",
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  88,
+                  97
+                ]
+              }
+            ],
+            "title": "飛行スタイル / Flight Style",
+            "properties": {
+              "Node name for S&R": "CustomCombo"
+            },
+            "widgets_values": [
+              "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+              0,
+              "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+              "急上昇＆バンク旋回 / Climb & Bank Turn",
+              "高速ダイブ＆低空滑空 / High-Speed Dive & Skim",
+              "高速S字スラローム / Rapid S-Curve Slalom",
+              "上昇スパイラル旋回 / Rising Spiral Orbit",
+              "高速プルバック＆大旋回 / Fast Pullback & Turn",
+              "アクロバット3D飛行 / Acrobatic 3D Freestyle",
+              ""
+            ],
+            "widgets_values_named": {
+              "choice": "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+              "index": 0,
+              "option1": "おまかせ（縦横無尽） / Auto (Freestyle 3D)",
+              "option2": "急上昇＆バンク旋回 / Climb & Bank Turn",
+              "option3": "高速ダイブ＆低空滑空 / High-Speed Dive & Skim",
+              "option4": "高速S字スラローム / Rapid S-Curve Slalom",
+              "option5": "上昇スパイラル旋回 / Rising Spiral Orbit",
+              "option6": "高速プルバック＆大旋回 / Fast Pullback & Turn",
+              "option7": "アクロバット3D飛行 / Acrobatic 3D Freestyle",
+              "option8": ""
+            }
+          },
+          {
+            "id": 58,
+            "type": "StringFormat",
+            "pos": [
+              1890,
+              2140
+            ],
+            "size": [
+              295,
+              140
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              },
+              {
+                "name": "values.a",
+                "type": "*",
+                "link": 99
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  92
+                ]
+              }
+            ],
+            "title": "速度の定型文の項目",
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "widgets_values": [
+              "speed{a}"
+            ],
+            "widgets_values_named": {
+              "f_string": "speed{a}"
+            }
+          },
+          {
+            "id": 59,
+            "type": "JsonExtractString",
+            "pos": [
+              2230,
+              2140
+            ],
+            "size": [
+              295,
+              115
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "json_string",
+                "name": "json_string",
+                "type": "STRING",
+                "widget": {
+                  "name": "json_string"
+                },
+                "link": 91
+              },
+              {
+                "localized_name": "key",
+                "name": "key",
+                "type": "STRING",
+                "widget": {
+                  "name": "key"
+                },
+                "link": 92
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "文字列",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  101
+                ]
+              }
+            ],
+            "title": "速度を表す語",
+            "properties": {
+              "Node name for S&R": "JsonExtractString"
+            },
+            "widgets_values": [
+              "",
+              ""
+            ],
+            "widgets_values_named": {
+              "json_string": "",
+              "key": ""
+            }
+          },
+          {
+            "id": 60,
+            "type": "CustomCombo",
+            "title": "飛行スピード / Flight Speed",
+            "pos": [
+              1185,
+              2080
+            ],
+            "size": [
+              375,
+              240
+            ],
+            "flags": {},
+            "mode": 0,
+            "order": 45,
+            "properties": {
+              "Node name for S&R": "CustomCombo"
+            },
+            "inputs": [
+              {
+                "name": "choice",
+                "type": "COMBO",
+                "link": 95,
+                "widget": {
+                  "name": "choice"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "STRING",
+                "type": "STRING",
+                "links": null
+              },
+              {
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  98
+                ]
+              }
+            ],
+            "widgets_values_named": {
+              "choice": "おまかせ / Auto",
+              "index": 0,
+              "option1": "おまかせ / Auto",
+              "option2": "シネマティック高速 / Cinematic Fast",
+              "option3": "FPV高速 / Aggressive FPV",
+              "option4": "レース機・超高速 / Racing Ultra-Fast",
+              "option5": ""
+            },
+            "widgets_values": [
+              "おまかせ / Auto",
+              0,
+              "おまかせ / Auto",
+              "シネマティック高速 / Cinematic Fast",
+              "FPV高速 / Aggressive FPV",
+              "レース機・超高速 / Racing Ultra-Fast",
+              ""
+            ]
+          },
+          {
+            "id": 61,
+            "type": "StringFormat",
+            "title": "移動方向と速度を組み合わせる",
+            "pos": [
+              2560,
+              1715
+            ],
+            "size": [
+              295,
+              145
+            ],
+            "flags": {},
+            "mode": 0,
+            "order": 46,
+            "properties": {
+              "Node name for S&R": "StringFormat"
+            },
+            "inputs": [
+              {
+                "name": "f_string",
+                "type": "STRING",
+                "link": 100,
+                "widget": {
+                  "name": "f_string"
+                }
+              },
+              {
+                "name": "values.a",
+                "type": "*",
+                "link": 101
+              }
+            ],
+            "outputs": [
+              {
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  102
+                ]
+              }
+            ],
+            "widgets_values_named": {
+              "f_string": ""
+            },
+            "widgets_values": [
+              ""
+            ]
+          },
+          {
+            "id": 62,
+            "type": "ComfyMathExpression",
+            "title": "スピード選択 / Speed Selector",
+            "pos": [
+              1590,
+              2220
+            ],
+            "size": [
+              265,
+              128
+            ],
+            "flags": {},
+            "mode": 0,
+            "order": 47,
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "inputs": [
+              {
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 96
+              },
+              {
+                "name": "values.b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 98
+              }
+            ],
+            "outputs": [
+              {
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  99
+                ]
+              },
+              {
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "widgets_values_named": {
+              "expression": "((a % 65521) // 6) % 3 if b == 0 else min(3, max(1, b)) - 1"
+            },
+            "widgets_values": [
+              "((a % 65521) // 6) % 3 if b == 0 else min(3, max(1, b)) - 1"
+            ]
+          },
+          {
+            "id": 63,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              605,
+              1210
+            ],
+            "size": [
+              370,
+              100
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "モデル",
+                "name": "model",
+                "type": "MODEL",
+                "link": 21
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "モデル",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  105
+                ]
+              }
+            ],
+            "title": "Camera Motion LoRA (Apache-2.0)",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "minimax-h3\\camera_motion_h3_lora_v1_3000_pruned.safetensors",
+              0.8
+            ],
+            "widgets_values_named": {
+              "lora_name": "minimax-h3\\camera_motion_h3_lora_v1_3000_pruned.safetensors",
+              "strength_model": 0.8
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": 2,
+            "title": "内部処理・入力整形とモデル／LoRA / Models & LoRAs",
+            "bounding": [
+              -25,
+              600,
+              1500,
+              835
+            ],
+            "color": "#465e6f",
+            "flags": {}
+          },
+          {
+            "id": 3,
+            "title": "内部処理・Motion Context長尺ループ / Motion Context Loop",
+            "bounding": [
+              1517,
+              605,
+              2153,
+              810
+            ],
+            "color": "#465e6f",
+            "flags": {}
+          },
+          {
+            "id": 4,
+            "title": "内部処理・無音MP4出力 / Silent MP4 Output",
+            "bounding": [
+              3674,
+              605,
+              310,
+              430
+            ],
+            "color": "#465e6f",
+            "flags": {}
+          },
+          {
+            "id": 5,
+            "title": "FPV飛行スタイル・スピード・汎用テンプレート / FPV Style & Templates",
+            "bounding": [
+              1150,
+              1435,
+              1790,
+              960
+            ],
+            "color": "#53694f",
+            "flags": {}
+          }
+        ],
+        "links": [
+          {
+            "id": 20,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 21,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 63,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 13,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 14,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 15,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 22,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 23,
+            "origin_id": 43,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 24,
+            "origin_id": 12,
+            "origin_slot": 1,
+            "target_id": 23,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 29,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 30,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 32,
+            "origin_id": 23,
+            "origin_slot": 1,
+            "target_id": 26,
+            "target_slot": 4,
+            "type": "LATENT"
+          },
+          {
+            "id": 33,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 34,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 35,
+            "origin_id": 28,
+            "origin_slot": 1,
+            "target_id": 29,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 36,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 0,
+            "type": "NOISE"
+          },
+          {
+            "id": 37,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 1,
+            "type": "GUIDER"
+          },
+          {
+            "id": 38,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 2,
+            "type": "SAMPLER"
+          },
+          {
+            "id": 39,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 3,
+            "type": "SIGMAS"
+          },
+          {
+            "id": 41,
+            "origin_id": 30,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 42,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 43,
+            "origin_id": 31,
+            "origin_slot": 0,
+            "target_id": 32,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 44,
+            "origin_id": 26,
+            "origin_slot": 1,
+            "target_id": 32,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 45,
+            "origin_id": 32,
+            "origin_slot": 0,
+            "target_id": 33,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 47,
+            "origin_id": 33,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 48,
+            "origin_id": 33,
+            "origin_slot": 0,
+            "target_id": 38,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 49,
+            "origin_id": 23,
+            "origin_slot": 2,
+            "target_id": 38,
+            "target_slot": 1,
+            "type": "ACCUMULATION"
+          },
+          {
+            "id": 50,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 0,
+            "type": "FLOW_CONTROL"
+          },
+          {
+            "id": 51,
+            "origin_id": 36,
+            "origin_slot": 2,
+            "target_id": 39,
+            "target_slot": 1,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 52,
+            "origin_id": 30,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 2,
+            "type": "LATENT"
+          },
+          {
+            "id": 53,
+            "origin_id": 38,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 3,
+            "type": "ACCUMULATION"
+          },
+          {
+            "id": 54,
+            "origin_id": 40,
+            "origin_slot": 1,
+            "target_id": 39,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 55,
+            "origin_id": 35,
+            "origin_slot": 1,
+            "target_id": 39,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 56,
+            "origin_id": 39,
+            "origin_slot": 1,
+            "target_id": 41,
+            "target_slot": 0,
+            "type": "ACCUMULATION"
+          },
+          {
+            "id": 57,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 42,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 58,
+            "origin_id": 42,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "VIDEO"
+          },
+          {
+            "id": 74,
+            "origin_id": 45,
+            "origin_slot": 0,
+            "target_id": 53,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 75,
+            "origin_id": 50,
+            "origin_slot": 0,
+            "target_id": 53,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 76,
+            "origin_id": 45,
+            "origin_slot": 0,
+            "target_id": 54,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 77,
+            "origin_id": 51,
+            "origin_slot": 0,
+            "target_id": 54,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 78,
+            "origin_id": 45,
+            "origin_slot": 0,
+            "target_id": 55,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 79,
+            "origin_id": 52,
+            "origin_slot": 0,
+            "target_id": 55,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 84,
+            "origin_id": 48,
+            "origin_slot": 1,
+            "target_id": 19,
+            "target_slot": 7,
+            "type": "INT"
+          },
+          {
+            "id": 85,
+            "origin_id": 19,
+            "origin_slot": 1,
+            "target_id": 26,
+            "target_slot": 2,
+            "type": "LATENT"
+          },
+          {
+            "id": 86,
+            "origin_id": 19,
+            "origin_slot": 1,
+            "target_id": 30,
+            "target_slot": 4,
+            "type": "LATENT"
+          },
+          {
+            "id": 91,
+            "origin_id": 45,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 92,
+            "origin_id": 58,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 3,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 28,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 5,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 28,
+            "target_slot": 1,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 6,
+            "origin_id": 23,
+            "origin_slot": 4,
+            "target_id": 35,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 7,
+            "origin_id": 34,
+            "origin_slot": 2,
+            "target_id": 35,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 35,
+            "origin_slot": 1,
+            "target_id": 36,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 9,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 40,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 68,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 47,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 88,
+            "origin_id": 57,
+            "origin_slot": 1,
+            "target_id": 47,
+            "target_slot": 1,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 69,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 48,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 70,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 49,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 71,
+            "origin_id": 46,
+            "origin_slot": 1,
+            "target_id": 50,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 72,
+            "origin_id": 47,
+            "origin_slot": 1,
+            "target_id": 51,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 73,
+            "origin_id": 49,
+            "origin_slot": 1,
+            "target_id": 52,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 11,
+            "origin_id": 10,
+            "origin_slot": 1,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 12,
+            "origin_id": 11,
+            "origin_slot": 1,
+            "target_id": 13,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 16,
+            "origin_id": 10,
+            "origin_slot": 1,
+            "target_id": 19,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 17,
+            "origin_id": 11,
+            "origin_slot": 1,
+            "target_id": 19,
+            "target_slot": 6,
+            "type": "INT"
+          },
+          {
+            "id": 83,
+            "origin_id": 56,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 46,
+            "origin_id": 23,
+            "origin_slot": 4,
+            "target_id": 33,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 65,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 46,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 81,
+            "origin_id": 54,
+            "origin_slot": 0,
+            "target_id": 56,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 82,
+            "origin_id": 55,
+            "origin_slot": 0,
+            "target_id": 56,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 94,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 57,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 95,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 60,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 96,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 62,
+            "target_slot": 0,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 97,
+            "origin_id": 57,
+            "origin_slot": 1,
+            "target_id": 46,
+            "target_slot": 2,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 98,
+            "origin_id": 60,
+            "origin_slot": 1,
+            "target_id": 62,
+            "target_slot": 1,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 99,
+            "origin_id": 62,
+            "origin_slot": 1,
+            "target_id": 58,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 100,
+            "origin_id": 53,
+            "origin_slot": 0,
+            "target_id": 61,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 101,
+            "origin_id": 59,
+            "origin_slot": 0,
+            "target_id": 61,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 102,
+            "origin_id": 61,
+            "origin_slot": 0,
+            "target_id": 56,
+            "target_slot": 4,
+            "type": "*"
+          },
+          {
+            "id": 103,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 46,
+            "target_slot": 3,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 104,
+            "origin_id": 23,
+            "origin_slot": 3,
+            "target_id": 47,
+            "target_slot": 2,
+            "type": "FLOAT,INT,BOOLEAN"
+          },
+          {
+            "id": 105,
+            "origin_id": 63,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "MODEL"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        126,
+        365
+      ]
+    },
+    "frontendVersion": "1.58.5"
+  },
+  "version": 0.4
+}
